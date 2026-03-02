@@ -1,0 +1,573 @@
+/* ===============================
+   ContactDocumentPCF - Modern UI
+   Replace FULL file content
+   =============================== */
+
+:root {
+  --mcg-text: #1f2937;
+  --mcg-muted: #6b7280;
+  --mcg-border: #e5e7eb;
+  --mcg-border2: #eef2f7;
+  --mcg-bg: #f8fafc;
+  --mcg-card: #ffffff;
+  --mcg-primary: #106ebe;         /* D365-ish */
+  --mcg-primary-hover: #0f5aa3;
+  --mcg-primary-soft: rgba(16, 110, 190, 0.10);
+  --mcg-danger: #a4262c;
+  --mcg-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  --mcg-radius: 10px;
+}
+
+.mcg-root,
+.mcg-root * {
+  box-sizing: border-box;
+  font-family: Segoe UI, system-ui, -apple-system, Arial, sans-serif;
+}
+
+.mcg-root {
+  width: 100%;
+  color: var(--mcg-text);
+  padding: 10px;
+}
+
+/* Add a little breathing space under top grid (Case Contacts) */
+.mcg-case-top {
+  margin-bottom: 8px;
+}
+
+/* ===============================
+   Tabs (Case vs Associated Contact)
+   =============================== */
+.mcg-tabRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 10px;
+  padding: 0 2px;
+}
+
+.mcg-tab {
+  appearance: none;
+  border: 1px solid var(--mcg-border);
+  background: var(--mcg-card);
+  color: var(--mcg-muted);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+
+.mcg-tab:hover {
+  background: #f3f4f6;
+}
+
+.mcg-tab:active {
+  transform: translateY(1px);
+}
+
+.mcg-tab.active {
+  border-color: rgba(16, 110, 190, 0.35);
+  background: var(--mcg-primary-soft);
+  color: var(--mcg-text);
+}
+
+/* ===============================
+   Toolbar (Subgrid Bar)
+   =============================== */
+.mcg-subgridBar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;               /* prevents overflow / “out of container” */
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--mcg-border);
+  border-radius: var(--mcg-radius);
+  background: var(--mcg-card);
+  box-shadow: var(--mcg-shadow);
+  margin-bottom: 10px;
+}
+
+.mcg-subgridLeft,
+.mcg-subgridRight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Buttons (used by App.tsx) */
+.mcg-subgridBtn {
+  appearance: none;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: var(--mcg-text);
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, transform 80ms ease;
+  white-space: nowrap;
+}
+
+.mcg-subgridBtn:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.mcg-subgridBtn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.mcg-subgridBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mcg-subgridBtn.primary {
+  background: var(--mcg-primary);
+  border-color: var(--mcg-primary);
+  color: #fff;
+}
+
+.mcg-subgridBtn.primary:hover:not(:disabled) {
+  background: var(--mcg-primary-hover);
+  border-color: var(--mcg-primary-hover);
+}
+
+/* Checkbox */
+.mcg-subgridChk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--mcg-border);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+  color: var(--mcg-muted);
+  user-select: none;
+}
+
+.mcg-subgridChk input {
+  margin: 0;
+}
+
+/* ===============================
+   Hint Banner
+   =============================== */
+.mcg-hint {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid #c7e0f4;
+  background: #eff6fc;
+  border-radius: var(--mcg-radius);
+  color: #0f3a5a;
+  font-size: 12.5px;
+}
+
+/* ===============================
+   Cards / Loading / Errors
+   =============================== */
+.mcg-card {
+  border: 1px solid var(--mcg-border);
+  background: var(--mcg-card);
+  border-radius: var(--mcg-radius);
+  padding: 12px;
+  box-shadow: var(--mcg-shadow);
+}
+
+.mcg-loading {
+  padding: 14px;
+  color: var(--mcg-muted);
+  font-size: 12.5px;
+}
+
+.mcg-errorBanner {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(164, 38, 44, 0.25);
+  background: rgba(164, 38, 44, 0.06);
+  color: var(--mcg-danger);
+  border-radius: var(--mcg-radius);
+  font-size: 12.5px;
+}
+
+/* ===============================
+   Table
+   =============================== */
+
+/* ===============================
+   Grid tools (Filter / Sort)
+   =============================== */
+.mcg-gridTools {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--mcg-border);
+  border-radius: var(--mcg-radius);
+  background: var(--mcg-card);
+  box-shadow: var(--mcg-shadow);
+  margin-bottom: 10px;
+}
+
+.mcg-gridSearch {
+  flex: 1 1 260px;
+  min-width: 180px;
+}
+
+.mcg-gridTools input,
+.mcg-gridTools select {
+  height: 32px;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 12.5px;
+  outline: none;
+  background: #fff;
+}
+
+.mcg-gridTools input:focus,
+.mcg-gridTools select:focus {
+  border-color: var(--mcg-primary);
+  box-shadow: 0 0 0 2px rgba(16,110,190,0.18);
+}
+
+.mcg-gridCount {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--mcg-muted);
+  white-space: nowrap;
+}
+.mcg-tableWrap {
+  border: 1px solid var(--mcg-border);
+  border-radius: var(--mcg-radius);
+  overflow: auto;
+  background: var(--mcg-card);
+}
+
+.mcg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.mcg-table th,
+.mcg-table td {
+  border-bottom: 1px solid var(--mcg-border2);
+  padding: 9px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mcg-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fbfbfb;
+  font-weight: 700;
+  color: #374151;
+}
+
+.mcg-thSortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.mcg-thSortable:hover {
+  background: #f3f4f6;
+}
+
+.mcg-sortIcon {
+  margin-left: 6px;
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.mcg-table tr:hover {
+  background: #f7fbff;
+}
+
+/* Selected row (Documents + Contacts grid) */
+.mcg-rowSelected {
+  background: #e8f2fe !important;
+  outline: 1px solid rgba(16,110,190,0.30);
+  outline-offset: -1px;
+}
+
+/* Optional: give selected row a left accent */
+.mcg-rowSelected td:first-child {
+  box-shadow: inset 3px 0 0 rgba(16,110,190,0.65);
+}
+
+.mcg-empty {
+  text-align: center;
+  padding: 16px;
+  color: var(--mcg-muted);
+  font-size: 12.5px;
+}
+
+.mcg-cellEllipsis {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcg-footNote {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--mcg-muted);
+}
+
+/* ===============================
+   Upload Panel (inline under grid)
+   =============================== */
+.mcg-uploadPanel {
+  margin: 0 0 10px;
+  border: 1px solid var(--mcg-border);
+  background: var(--mcg-card);
+  border-radius: var(--mcg-radius);
+  padding: 12px;
+  box-shadow: var(--mcg-shadow);
+}
+
+.mcg-uploadPanelTop {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mcg-xBtn {
+  border: 1px solid var(--mcg-border);
+  background: #fff;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mcg-xBtn:hover {
+  background: #f3f4f6;
+}
+
+.mcg-uploadPanelBody {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr);
+  gap: 18px;
+  margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+  .mcg-uploadPanelBody {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mcg-field {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.mcg-uploadLabel {
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+.mcg-field input,
+.mcg-field select {
+  width: 100%;
+  height: 32px;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 12.5px;
+  outline: none;
+  background: #fff;
+}
+
+.mcg-field textarea {
+  width: 100%;
+  min-height: 70px;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 12.5px;
+  outline: none;
+  resize: vertical;
+}
+
+.mcg-field input:focus,
+.mcg-field select:focus,
+.mcg-field textarea:focus {
+  border-color: var(--mcg-primary);
+  box-shadow: 0 0 0 2px rgba(16,110,190,0.18);
+}
+
+.mcg-inline {
+  grid-template-columns: 1fr;
+}
+
+.mcg-fileBox {
+  border: 1px dashed #cbd5e1;
+  padding: 12px;
+  border-radius: 12px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fbfdff;
+}
+
+.mcg-fileBoxText {
+  color: #334155;
+  font-size: 12.5px;
+  margin-bottom: 10px;
+}
+
+.mcg-attach {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+  color: var(--mcg-primary);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+.mcg-attach:hover {
+  text-decoration: underline;
+}
+
+.mcg-uploadPanelFooter {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* ===============================
+   Buttons used in UploadDialog.tsx
+   (keep compatibility)
+   =============================== */
+.mcg-btn2,
+.mcg-btnOk {
+  appearance: none;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: var(--mcg-text);
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+
+.mcg-btn2:hover:not(:disabled),
+.mcg-btnOk:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.mcg-btn2:active:not(:disabled),
+.mcg-btnOk:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.mcg-btn2.primary,
+.mcg-btnOk {
+  background: var(--mcg-primary);
+  border-color: var(--mcg-primary);
+  color: #fff;
+}
+
+.mcg-btn2.primary:hover:not(:disabled),
+.mcg-btnOk:hover:not(:disabled) {
+  background: var(--mcg-primary-hover);
+  border-color: var(--mcg-primary-hover);
+}
+
+.mcg-btn2:disabled,
+.mcg-btnOk:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===============================
+   Update modal
+   =============================== */
+.mcg-modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.mcg-miniModal {
+  width: 720px;
+  max-width: calc(100vw - 40px);
+  background: var(--mcg-card);
+  border: 1px solid var(--mcg-border);
+  border-radius: var(--mcg-radius);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.14);
+  padding: 14px 16px;
+}
+
+.mcg-miniBody {
+  padding: 8px 4px 12px;
+}
+
+.mcg-miniRow {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.mcg-miniLabel {
+  font-weight: 700;
+  color: #374151;
+}
+
+.mcg-miniValue input,
+.mcg-miniValue select {
+  width: 100%;
+  height: 32px;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.mcg-miniValue input:focus,
+.mcg-miniValue select:focus {
+  border-color: var(--mcg-primary);
+  box-shadow: 0 0 0 2px rgba(16,110,190,0.18);
+}
+
+.mcg-miniFooter {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 8px;
+}
